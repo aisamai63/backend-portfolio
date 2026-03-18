@@ -5,6 +5,7 @@ const ReferenceSchema = new mongoose.Schema(
     firstname: { type: String, required: true },
     lastname: { type: String, required: true },
     email: { type: String, required: true },
+    message: { type: String, default: "" },
     position: { type: String, default: "" },
     company: { type: String, default: "" },
   },

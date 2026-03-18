@@ -22,6 +22,7 @@ app.get("/", (req, res) => {
 
 // Mount resource routers
 app.use("/api/references", referenceRoutes);
+app.use("/api/contacts", referenceRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/users", userRoutes);

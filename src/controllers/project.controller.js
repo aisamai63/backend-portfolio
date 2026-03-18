@@ -17,7 +17,7 @@ exports.add = async (req, res, next) => {
 
 exports.getAll = async (req, res, next) => {
   try {
-    const docs = await Project.find().sort({ createdAt: 1 });
+    const docs = await Project.find().sort({ created: 1 });
     return res.json({
       success: true,
       message: "Projects list retrieved successfully.",
