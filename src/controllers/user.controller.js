@@ -2,6 +2,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const createError = require("http-errors");
 const User = require("../models/user.model");
+const { getJwtSecret } = require("../config/jwt");
 const { toResponse, toResponseArray } = require("../utils/formatResponse");
 
 const SALT_ROUNDS = 10;
@@ -22,7 +23,7 @@ exports.signIn = async (req, res, next) => {
     if (!match) {
       return next(createError(401, "Invalid email or password"));
     }
-    const secret = process.env.JWT_SECRET;
+    const secret = getJwtSecret();
     if (!secret) {
       return next(createError(500, "Server configuration error"));
     }

@@ -45,6 +45,7 @@ Create a `.env` file in the backend root:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
 PORT=3000
 NODE_ENV=development
 ```
@@ -52,6 +53,7 @@ NODE_ENV=development
 Required:
 
 - `MONGO_URI`
+- `JWT_SECRET` (or `JWT_KEY`, `JWT_TOKEN_SECRET`, `TOKEN_SECRET`)
 
 Optional:
 
@@ -226,5 +228,5 @@ Import it into Postman and set base URL to your local or deployed backend.
 
 ## Notes
 
-- The backend currently stores user passwords as plain text. For production, hash passwords (for example, with bcrypt) and add authentication.
+- Passwords are hashed with `bcryptjs`.
 - CORS is enabled globally for frontend integration.
